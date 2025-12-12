@@ -1,0 +1,85 @@
+package CSSselectorTest.pages;
+
+import CSSselectorTest.enums.Field;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import java.util.Map;
+
+public class PageAddRecord extends BasePage {
+
+    // ===== CSS SELECTOR'LER =====
+
+    private final By ButtonAdd = By.cssSelector("#addNewRecordButton");
+    private final By BoxFirstName = By.cssSelector("#firstName");
+    private final By BoxLastName = By.cssSelector("#lastName");
+    private final By BoxEmail = By.cssSelector("#userEmail");
+    private final By BoxAge = By.cssSelector("#age");
+    private final By BoxSalary = By.cssSelector("#salary");
+    private final By BoxDepartment = By.cssSelector("#department");
+    private final By ButtonSubmit = By.cssSelector("#submit");
+    private final By ButtonEditRecord4 = By.cssSelector("span[id='edit-record-4'] svg path");
+
+    public PageAddRecord(WebDriver driver) {
+        super(driver);
+    }
+
+
+    /* ================= ADD ================= */
+
+    public void clickAddButton() {
+        click(ButtonAdd);
+    }
+    public void addNewRecord(String firstName,
+                             String lastName,
+                             String email,
+                             String age,
+                             String salary,
+                             String department) {
+
+        type(BoxFirstName, firstName);
+        type(BoxLastName, lastName);
+        type(BoxEmail, email);
+        type(BoxAge, age);
+        type(BoxSalary, salary);
+        type(BoxDepartment, department);
+
+        click(ButtonSubmit);
+    }
+
+
+    /* ================= Edit Button ================= */
+
+    public void clickEditRecord4() {    // yeni eklenen kayıtın edit butonu
+        waitSeconds(1);
+        scrollDown();
+        waitSeconds(1);
+        click(ButtonEditRecord4);
+    }
+
+
+    /* ================= Esnek Edit ================= */
+
+    public void editRecord(Map<Field, String> updates) {
+
+        updates.forEach((field, value) ->
+                clearAndType(getLocator(field), value)
+        );
+        click(ButtonSubmit);
+    }
+
+
+    /* ================= LOCATOR MAP ================= */
+
+    private By getLocator(Field field) {
+        switch (field) {
+            case FIRST_NAME: return BoxFirstName;
+            case LAST_NAME: return BoxLastName;
+            case EMAIL: return BoxEmail;
+            case AGE: return BoxAge;
+            case SALARY: return BoxSalary;
+            case DEPARTMENT: return BoxDepartment;
+            default:
+                throw new IllegalArgumentException("Desteklenmeyen alan: " + field);
+        }
+    }
+}
