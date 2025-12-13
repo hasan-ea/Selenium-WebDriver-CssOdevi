@@ -66,11 +66,17 @@ public class PageAddRecord extends BasePage {
     // Gönderilen alanlara göre kayıt günceller
     public void editRecord(Map<Field, String> updates) {
 
-        updates.forEach((field, value) ->
-                clearAndType(getLocator(field), value)
-        );
+        for (Map.Entry<Field, String> entry : updates.entrySet()) {
+
+            Field field = entry.getKey();
+            String value = entry.getValue();
+
+            clearAndType(getLocator(field), value);
+        }
+
         click(ButtonSubmit);
     }
+
 
     /* ================= LOCATOR MAP ================= */
 
