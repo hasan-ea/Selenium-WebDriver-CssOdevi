@@ -1,7 +1,7 @@
-# CSSselectorTest
+# Selenium WebDriver Test Projesi
 
-Bu proje, Selenium WebDriver ve TestNG kullanılarak geliştirilmiş bir UI test projesidir.  
-Projenin amacı, Page Object Model (POM) yapısını kullanarak temel otomasyon test senaryolarını uygulamaktır.
+Bu proje, Selenium WebDriver ve TestNG kullanılarak hazırlanmış bir UI test otomasyon çalışmasıdır.  
+Amaç, temel test senaryolarını Page Object Model (POM) yapısına uygun şekilde uygulamaktır.
 
 ## Kullanılan Teknolojiler
 - Java
@@ -10,26 +10,33 @@ Projenin amacı, Page Object Model (POM) yapısını kullanarak temel otomasyon 
 - Maven
 
 ## Proje Yapısı
-- base: Test öncesi ve sonrası işlemleri yöneten sınıflar
-- pages: Sayfa bazlı işlemleri içeren Page Object sınıfları
-- enums: Form alanlarını temsil eden enum yapısı
-- tests: Test senaryolarının bulunduğu sınıflar
+- BaseTest: Test öncesi ve sonrası tarayıcı işlemlerini yönetir
+- BasePage: Sayfa sınıflarında ortak kullanılan Selenium metotlarını içerir
+- Page sınıfları: Sayfaya özel işlemleri barındırır
+- Test sınıfları: Test senaryolarını çalıştırır
+- Enum yapısı: Form alanlarını sabit ve kontrollü şekilde kullanmak için tercih edilmiştir
 
 ## Test Senaryoları
 
-### Kayıt Ekleme ve Güncelleme
+### Add / Edit Record testi
 - Web Tables sayfası açılır
 - Yeni bir kayıt eklenir
 - Eklenen kayıt düzenlenir
 - Güncellemenin başarılı olduğu kontrol edilir
 
-### Button Click Testi
+### Click Button testi
 - Elements menüsünden Buttons sayfası açılır
 - "Click Me" butonuna tıklanır
 - Ekranda çıkan mesaj doğrulanır
 
-## Notlar
-- Projede Page Object Model yapısı kullanılmıştır
-- Ortak Selenium işlemleri BasePage sınıfında toplanmıştır
-- Testler TestNG ile çalıştırılmaktadır
-- Proje eğitim amaçlı hazırlanmıştır
+Her senaryo:
+- CSS Selector kullanılarak
+- XPath kullanılarak  
+  ayrı ayrı test edilmiştir.
+
+## Test Çalıştırma
+Testler TestNG kullanılarak çalıştırılır.  
+Aynı senaryonun CSS ve XPath testleri paralel, farklı senaryolar ise sıralı şekilde çalışmaktadır.
+
+## Not
+Bu proje eğitim ve ödev amaçlı hazırlanmıştır.
