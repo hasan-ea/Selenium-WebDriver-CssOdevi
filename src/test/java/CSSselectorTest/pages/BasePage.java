@@ -2,6 +2,7 @@ package CSSselectorTest.pages;
 
 import org.openqa.selenium.*;
 
+// Tüm Page sınıfları için ortak metotları içeren temel sınıf
 public abstract class BasePage {
 
     protected WebDriver driver;
@@ -10,14 +11,17 @@ public abstract class BasePage {
         this.driver = driver;
     }
 
+    // Verilen elemente tıklar
     protected void click(By locator) {
         driver.findElement(locator).click();
     }
 
+    // Verilen elemente metin yazar
     protected void type(By locator, String text) {
         driver.findElement(locator).sendKeys(text);
     }
 
+    // Input alanını temizler ve yeni metin yazar
     protected void clearAndType(By locator, String text) {
         WebElement el = driver.findElement(locator);
         el.sendKeys(Keys.CONTROL + "a");
@@ -25,12 +29,14 @@ public abstract class BasePage {
         el.sendKeys(text);
     }
 
+    // Sayfayı aşağı kaydırır
     public void scrollDown() {
         driver.findElement(By.tagName("body"))
                 .sendKeys(Keys.PAGE_DOWN);
     }
 
-    public  void waitSeconds(int seconds) {
+    // Belirtilen süre kadar bekler
+    public void waitSeconds(int seconds) {
         try {
             Thread.sleep(seconds * 1000);
         } catch (InterruptedException e) {
@@ -38,6 +44,7 @@ public abstract class BasePage {
         }
     }
 
+    // Verilen elementin ekranda görünen text bilgisini döndürür
     protected String getText(By locator) {
         return driver.findElement(locator).getText();
     }

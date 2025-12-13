@@ -1,5 +1,6 @@
 package CSSselectorTest.enums;
 
+// Form alanlarını temsil eden enum
 public enum Field {
         FIRST_NAME,
         LAST_NAME,
@@ -7,4 +8,4 @@ public enum Field {
         AGE,
         SALARY,
         DEPARTMENT
-    }
+}

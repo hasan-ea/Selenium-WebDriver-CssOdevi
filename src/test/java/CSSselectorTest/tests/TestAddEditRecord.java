@@ -5,6 +5,7 @@ import CSSselectorTest.enums.Field;
 import CSSselectorTest.pages.PageAddRecord;
 import org.testng.Assert;
 import org.testng.annotations.Test;
+
 import java.util.HashMap;
 import java.util.Map;
 
@@ -17,7 +18,7 @@ public class TestAddEditRecord extends BaseTest {
 
         PageAddRecord page = new PageAddRecord(driver);
 
-        //  ADD
+        // KAYIT EKLEME
         page.clickAddButton();
         page.addNewRecord(
                 "Ali",
@@ -28,7 +29,7 @@ public class TestAddEditRecord extends BaseTest {
                 "IT"
         );
 
-        //  EDIT → name + age
+        // KAYIT GÜNCELLEME (isim + yaş)
         page.clickEditRecord4();
 
         Map<Field, String> update = new HashMap<>();
@@ -37,7 +38,7 @@ public class TestAddEditRecord extends BaseTest {
 
         page.editRecord(update);
 
-        //  ASSERTION
+        // DOĞRULAMA
         Assert.assertTrue(driver.getPageSource().contains("AliCan"));
     }
 }

@@ -5,6 +5,9 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import java.util.Map;
 
+/**
+ * Kayıt ekleme ve düzenleme işlemleri için Page sınıfı.
+ */
 public class PageAddRecord extends BasePage {
 
     // ===== CSS SELECTOR'LER =====
@@ -23,12 +26,14 @@ public class PageAddRecord extends BasePage {
         super(driver);
     }
 
-
     /* ================= ADD ================= */
 
+    // Add butonuna tıklar
     public void clickAddButton() {
         click(ButtonAdd);
     }
+
+    // Yeni kayıt ekleme işlemi
     public void addNewRecord(String firstName,
                              String lastName,
                              String email,
@@ -46,19 +51,19 @@ public class PageAddRecord extends BasePage {
         click(ButtonSubmit);
     }
 
-
     /* ================= Edit Button ================= */
 
-    public void clickEditRecord4() {    // yeni eklenen kayıtın edit butonu
+    // Son eklenen kaydın edit butonuna tıklar
+    public void clickEditRecord4() {
         waitSeconds(1);
         scrollDown();
         waitSeconds(1);
         click(ButtonEditRecord4);
     }
 
-
     /* ================= Esnek Edit ================= */
 
+    // Gönderilen alanlara göre kayıt günceller
     public void editRecord(Map<Field, String> updates) {
 
         updates.forEach((field, value) ->
@@ -67,9 +72,9 @@ public class PageAddRecord extends BasePage {
         click(ButtonSubmit);
     }
 
-
     /* ================= LOCATOR MAP ================= */
 
+    // Field enum değerine göre ilgili input alanını döndürür
     private By getLocator(Field field) {
         switch (field) {
             case FIRST_NAME: return BoxFirstName;
