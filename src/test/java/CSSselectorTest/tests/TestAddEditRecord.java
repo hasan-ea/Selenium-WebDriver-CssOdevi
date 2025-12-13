@@ -40,5 +40,6 @@ public class TestAddEditRecord extends BaseTest {
 
         // DOĞRULAMA
         Assert.assertTrue(driver.getPageSource().contains("AliCan"));
+        Assert.assertTrue(driver.getPageSource().contains("35"));
     }
 }

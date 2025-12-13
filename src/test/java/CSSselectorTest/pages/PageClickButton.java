@@ -8,7 +8,7 @@ public class PageClickButton extends BasePage {
 
     By buttonsMenu = By.cssSelector("li#item-4");
     By clickMeBtn  = By.cssSelector("button.btn-primary:not(#doubleClickBtn):not(#rightClickBtn)");
-    By resultText  = By.id("dynamicClickMessage");
+    By resultText  = By.cssSelector("#dynamicClickMessage");
 
     public PageClickButton(WebDriver driver) {
         super(driver);
